@@ -1,7 +1,7 @@
 namespace video_ffmpeg;
 
 import std;
-import .internal.core;
+import .internal.video_ffmpeg_core;
 
 struct MediaOpenSpec {
     tb_num:         i64 = 1,
@@ -27,7 +27,7 @@ fn ffmpeg_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn open_media(container: const u8[:], req: MediaOpenSpec&) -> MediaHandle {
-    if !core::supported_container(container) {
+    if !video_ffmpeg_core::supported_container(container) {
         return MediaHandle { ok: false, rc: 1, .. };
     }
     if req.tb_num <= 0 || req.tb_den <= 0 {
@@ -40,6 +40,6 @@ fn open_media(container: const u8[:], req: MediaOpenSpec&) -> MediaHandle {
         ok:           true,
         rc:           0,
         stream_count: req.stream_count,
-        duration_ms:  core::ticks_to_ms(req.duration_ticks, req.tb_num, req.tb_den),
+        duration_ms:  video_ffmpeg_core::ticks_to_ms(req.duration_ticks, req.tb_num, req.tb_den),
     };
 }

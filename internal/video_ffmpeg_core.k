@@ -1,4 +1,4 @@
-namespace core;
+namespace video_ffmpeg_core;
 
 import std;
 
