@@ -1,6 +1,6 @@
 # k-video-ffmpeg
 
-K1581 · 媒体处理绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1581 · 媒体处理绑定 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 媒体封装与时间基准打开规划器，校验容器格式(mp4/mkv/webm/ts)、正有理时间基准与有效探测字节数，截断分片即时返回不阻塞。
 
@@ -11,7 +11,7 @@ K1581 · 媒体处理绑定 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import video_ffmpeg;`：
 
 ```sh
-k add kense-labs/k-video-ffmpeg --version "^0.1.0"
+k add kense-labs/k-video-ffmpeg --version "^0.1.1"
 k lock
 k audit
 ```
