@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 媒体封装与时间基准打开规划器，校验容器格式(mp4/mkv/webm/ts)、正有理时间基准与有效探测字节数，截断分片即时返回不阻塞。",
+  "domain": "容器类型、时间基准(num/den)、流数量与探测字节数共 24 组验证。",
+  "mutant": [
+    "    if req.tb_num <= 0 || req.tb_den <= 0 {",
+    "    if req.tb_num < 0 || req.tb_den <= 0 {"
+  ]
+}
