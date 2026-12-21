@@ -18,7 +18,7 @@ struct MediaHandle {
     duration_ms:  i64  = 0,
 }
 
-fn ffmpeg_diagnostic(rc: i64) -> const u8[:] {
+inline fn ffmpeg_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported_media_container"; }
     if rc == 2 { return "invalid_timebase"; }
@@ -26,7 +26,7 @@ fn ffmpeg_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn open_media(container: const u8[:], req: MediaOpenSpec&) -> MediaHandle {
+inline fn open_media(container: const u8[:], req: MediaOpenSpec&) -> MediaHandle {
     if !video_ffmpeg_core::supported_container(container) {
         return MediaHandle { ok: false, rc: 1, .. };
     }
